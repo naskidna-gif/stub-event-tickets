@@ -1,0 +1,1680 @@
+.admin-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--gold);
+  color: var(--navy-deep);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 10px;
+}
+
+.admin-main {
+  padding-top: 40px;
+  padding-bottom: 80px;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 44px;
+}
+
+.stat-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.table-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  margin-bottom: 48px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 640px;
+}
+
+.admin-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table .code-cell {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.icon-btn {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.icon-btn:hover {
+  background: var(--cream);
+}
+
+.icon-btn.danger {
+  color: #b91c1c;
+  border-color: #f0c9c9;
+}
+
+.icon-btn.danger:hover {
+  background: #fef2f2;
+}
+
+.table-empty {
+  padding: 30px 18px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field-row input[type="date"],
+.field-row input[type="text"],
+.field-row input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #fff;
+}
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.seats-bar-wrap {
+  width: 100px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.seats-bar-fill {
+  height: 100%;
+  background: var(--teal);
+}
+
+@media (max-width: 640px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — Stub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark">☙</span>
+        <span class="brand-name">STUB</span>
+        <span class="admin-tag">Admin</span>
+      </div>
+      <a href="index.html" class="btn btn-ghost">View site</a>
+    </div>
+  </header>
+
+  <main class="wrap admin-main">
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <p class="stat-label">Events live</p>
+        <p class="stat-value" id="statEventCount">0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Tickets sold</p>
+        <p class="stat-value" id="statTicketsSold">0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Seats remaining</p>
+        <p class="stat-value" id="statSeatsLeft">0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Revenue</p>
+        <p class="stat-value" id="statRevenue">₦0</p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Events</h2>
+      <button id="addEventBtn" class="btn btn-primary">+ New event</button>
+    </div>
+
+    <div class="table-card">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Venue</th>
+            <th>Price</th>
+            <th>Seats left / capacity</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="eventsTableBody"></tbody>
+      </table>
+      <p class="table-empty" id="eventsEmpty" hidden>No events yet. Add your first one above.</p>
+    </div>
+
+    <div class="section-head">
+      <h2>Bookings</h2>
+    </div>
+
+    <div class="table-card">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Event</th>
+            <th>Attendee</th>
+            <th>Qty</th>
+            <th>Total</th>
+            <th>Booked</th>
+          </tr>
+        </thead>
+        <tbody id="bookingsTableBody"></tbody>
+      </table>
+      <p class="table-empty" id="bookingsEmpty" hidden>No bookings yet.</p>
+    </div>
+
+  </main>
+
+  <!-- Add / Edit event modal -->
+  <div id="eventModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+      <button class="modal-close" id="eventModalClose" aria-label="Close">&times;</button>
+      <h3 id="eventModalTitle">New event</h3>
+
+      <form id="eventForm">
+        <input type="hidden" id="eventId" />
+
+        <label class="field">
+          <span>Event name</span>
+          <input type="text" id="eventName" required placeholder="e.g. Afor Gam-Gam Cultural Night" />
+        </label>
+
+        <label class="field">
+          <span>Category</span>
+          <input type="text" id="eventCategory" required placeholder="e.g. Music, Sports, Tech" />
+        </label>
+
+        <label class="field">
+          <span>Venue</span>
+          <input type="text" id="eventVenue" required placeholder="e.g. Ankpa Civic Centre" />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Date</span>
+            <input type="date" id="eventDate" required />
+          </label>
+          <label class="field">
+            <span>Time</span>
+            <input type="text" id="eventTime" required placeholder="e.g. 6:00 PM" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Price (₦)</span>
+            <input type="number" id="eventPrice" min="0" step="50" required />
+          </label>
+          <label class="field">
+            <span>Total capacity</span>
+            <input type="number" id="eventCapacity" min="1" required />
+          </label>
+        </div>
+
+        <p class="form-error" id="eventFormError" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-block">Save event</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete confirm -->
+  <div id="deleteModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <button class="modal-close" id="deleteModalClose" aria-label="Close">&times;</button>
+      <h3 id="deleteModalTitle">Delete this event?</h3>
+      <p class="modal-meta" id="deleteModalMeta"></p>
+      <p class="modal-meta">This can't be undone. Existing bookings for this event stay on record.</p>
+      <button id="confirmDeleteBtn" class="btn btn-danger btn-block">Delete event</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
+
+let editingEventId = null;
+let deletingEventId = null;
+
+// ============ Stats ============
+function renderStats() {
+  const events = getEvents();
+  const tickets = getTickets();
+
+  const ticketsSold = tickets.reduce((sum, t) => sum + t.qty, 0);
+  const seatsLeft = events.reduce((sum, e) => sum + e.seatsLeft, 0);
+  const revenue = tickets.reduce((sum, t) => sum + t.total, 0);
+
+  document.getElementById("statEventCount").textContent = events.length;
+  document.getElementById("statTicketsSold").textContent = ticketsSold;
+  document.getElementById("statSeatsLeft").textContent = seatsLeft;
+  document.getElementById("statRevenue").textContent = formatNaira(revenue);
+}
+
+// ============ Events table ============
+function renderEventsTable() {
+  const events = getEvents();
+  const body = document.getElementById("eventsTableBody");
+  const empty = document.getElementById("eventsEmpty");
+  body.innerHTML = "";
+
+  if (events.length === 0) {
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+
+  events
+    .slice()
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .forEach((evt) => {
+      const pctLeft = evt.capacity > 0 ? Math.round((evt.seatsLeft / evt.capacity) * 100) : 0;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${evt.name}</strong></td>
+        <td>${evt.category}</td>
+        <td>${formatDate(evt.date)}<br><span style="color:var(--ink-soft);font-size:0.8rem;">${evt.time}</span></td>
+        <td>${evt.venue}</td>
+        <td>${formatNaira(evt.price)}</td>
+        <td>
+          ${evt.seatsLeft} / ${evt.capacity}
+          <div class="seats-bar-wrap"><div class="seats-bar-fill" style="width:${pctLeft}%;"></div></div>
+        </td>
+        <td>
+          <div class="row-actions">
+            <button class="icon-btn" data-action="edit" data-id="${evt.id}">Edit</button>
+            <button class="icon-btn danger" data-action="delete" data-id="${evt.id}">Delete</button>
+          </div>
+        </td>
+      `;
+      body.appendChild(tr);
+    });
+
+  body.querySelectorAll('[data-action="edit"]').forEach((btn) => {
+    btn.addEventListener("click", () => openEventModal(btn.dataset.id));
+  });
+  body.querySelectorAll('[data-action="delete"]').forEach((btn) => {
+    btn.addEventListener("click", () => openDeleteModal(btn.dataset.id));
+  });
+}
+
+// ============ Bookings table ============
+function renderBookingsTable() {
+  const tickets = getTickets();
+  const body = document.getElementById("bookingsTableBody");
+  const empty = document.getElementById("bookingsEmpty");
+  body.innerHTML = "";
+
+  if (tickets.length === 0) {
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+
+  tickets.forEach((t) => {
+    const bookedAt = t.bookedAt ? new Date(t.bookedAt) : null;
+    const bookedLabel = bookedAt
+      ? bookedAt.toLocaleDateString("en-US", { month: "short", day: "numeric" }) +
+        " " +
+        bookedAt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
+      : "—";
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="code-cell">${t.code}</td>
+      <td>${t.eventName}</td>
+      <td>${t.attendeeName}<br><span style="color:var(--ink-soft);font-size:0.8rem;">${t.attendeeEmail}</span></td>
+      <td>${t.qty}</td>
+      <td>${formatNaira(t.total)}</td>
+      <td>${bookedLabel}</td>
+    `;
+    body.appendChild(tr);
+  });
+}
+
+// ============ Event modal (add / edit) ============
+const eventModal = document.getElementById("eventModal");
+const eventForm = document.getElementById("eventForm");
+const eventFormError = document.getElementById("eventFormError");
+
+function openEventModal(id) {
+  editingEventId = id || null;
+  eventFormError.hidden = true;
+  eventForm.reset();
+
+  if (id) {
+    const evt = getEventById(id);
+    if (!evt) return;
+    document.getElementById("eventModalTitle").textContent = "Edit event";
+    document.getElementById("eventId").value = evt.id;
+    document.getElementById("eventName").value = evt.name;
+    document.getElementById("eventCategory").value = evt.category;
+    document.getElementById("eventVenue").value = evt.venue;
+    document.getElementById("eventDate").value = evt.date;
+    document.getElementById("eventTime").value = evt.time;
+    document.getElementById("eventPrice").value = evt.price;
+    document.getElementById("eventCapacity").value = evt.capacity;
+  } else {
+    document.getElementById("eventModalTitle").textContent = "New event";
+    document.getElementById("eventId").value = "";
+  }
+
+  eventModal.classList.add("open");
+  eventModal.setAttribute("aria-hidden", "false");
+  document.getElementById("eventName").focus();
+}
+
+function closeEventModal() {
+  eventModal.classList.remove("open");
+  eventModal.setAttribute("aria-hidden", "true");
+  editingEventId = null;
+}
+
+document.getElementById("addEventBtn").addEventListener("click", () => openEventModal(null));
+document.getElementById("eventModalClose").addEventListener("click", closeEventModal);
+eventModal.addEventListener("click", (e) => {
+  if (e.target === eventModal) closeEventModal();
+});
+
+eventForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("eventName").value.trim();
+  const category = document.getElementById("eventCategory").value.trim();
+  const venue = document.getElementById("eventVenue").value.trim();
+  const date = document.getElementById("eventDate").value;
+  const time = document.getElementById("eventTime").value.trim();
+  const price = parseInt(document.getElementById("eventPrice").value, 10);
+  const capacity = parseInt(document.getElementById("eventCapacity").value, 10);
+
+  if (!name || !category || !venue || !date || !time || isNaN(price) || isNaN(capacity)) {
+    eventFormError.textContent = "Please fill in every field.";
+    eventFormError.hidden = false;
+    return;
+  }
+
+  if (price < 0 || capacity < 1) {
+    eventFormError.textContent = "Price must be 0 or more, and capacity at least 1.";
+    eventFormError.hidden = false;
+    return;
+  }
+
+  const existingId = document.getElementById("eventId").value;
+
+  if (existingId) {
+    // Editing: keep seatsLeft in proportion to any capacity change
+    const existing = getEventById(existingId);
+    const seatsSold = existing.capacity - existing.seatsLeft;
+    const newSeatsLeft = Math.max(0, capacity - seatsSold);
+
+    upsertEvent({
+      id: existingId,
+      name,
+      category,
+      venue,
+      date,
+      time,
+      price,
+      capacity,
+      seatsLeft: newSeatsLeft,
+    });
+    showToast("Event updated.");
+  } else {
+    upsertEvent({
+      id: generateEventId(),
+      name,
+      category,
+      venue,
+      date,
+      time,
+      price,
+      capacity,
+      seatsLeft: capacity,
+    });
+    showToast("Event added.");
+  }
+
+  closeEventModal();
+  renderEventsTable();
+  renderStats();
+});
+
+// ============ Delete modal ============
+const deleteModal = document.getElementById("deleteModal");
+
+function openDeleteModal(id) {
+  deletingEventId = id;
+  const evt = getEventById(id);
+  document.getElementById("deleteModalMeta").textContent = evt ? evt.name : "";
+  deleteModal.classList.add("open");
+  deleteModal.setAttribute("aria-hidden", "false");
+}
+
+function closeDeleteModal() {
+  deleteModal.classList.remove("open");
+  deleteModal.setAttribute("aria-hidden", "true");
+  deletingEventId = null;
+}
+
+document.getElementById("deleteModalClose").addEventListener("click", closeDeleteModal);
+deleteModal.addEventListener("click", (e) => {
+  if (e.target === deleteModal) closeDeleteModal();
+});
+
+document.getElementById("confirmDeleteBtn").addEventListener("click", () => {
+  if (!deletingEventId) return;
+  deleteEvent(deletingEventId);
+  closeDeleteModal();
+  renderEventsTable();
+  renderStats();
+  showToast("Event deleted.");
+});
+
+// ============ Toast ============
+let toastTimer = null;
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+}
+
+// ============ Keyboard ============
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeEventModal();
+    closeDeleteModal();
+  }
+});
+
+// ============ Init ============
+renderStats();
+renderEventsTable();
+renderBookingsTable();
+
+// ============ Shared data layer (customer site + admin page) ============
+
+const EVENTS_KEY = "stub_events_v1";
+const TICKETS_KEY = "stub_tickets_v1";
+
+const DEFAULT_EVENTS = [
+  {
+    id: "evt-1",
+    name: "Afor Gam-Gam Cultural Night",
+    category: "Culture",
+    venue: "Afor Gam-Gam Community Square",
+    date: "2026-08-22",
+    time: "6:00 PM",
+    price: 3000,
+    capacity: 120,
+    seatsLeft: 120,
+  },
+  {
+    id: "evt-2",
+    name: "Ankpa Township Football Finals",
+    category: "Sports",
+    venue: "Ankpa Township Stadium",
+    date: "2026-09-05",
+    time: "4:00 PM",
+    price: 1500,
+    capacity: 300,
+    seatsLeft: 300,
+  },
+  {
+    id: "evt-3",
+    name: "Kogi Tech & Innovation Meetup",
+    category: "Tech",
+    venue: "PAAU Auditorium, Anyigba",
+    date: "2026-09-14",
+    time: "10:00 AM",
+    price: 2000,
+    capacity: 80,
+    seatsLeft: 80,
+  },
+  {
+    id: "evt-4",
+    name: "Gospel Praise Concert",
+    category: "Music",
+    venue: "Ankpa Civic Centre",
+    date: "2026-09-20",
+    time: "5:30 PM",
+    price: 2500,
+    capacity: 200,
+    seatsLeft: 200,
+  },
+  {
+    id: "evt-5",
+    name: "Kogi Comedy Jam",
+    category: "Music",
+    venue: "Ankpa Civic Centre",
+    date: "2026-10-03",
+    time: "7:00 PM",
+    price: 3500,
+    capacity: 150,
+    seatsLeft: 150,
+  },
+  {
+    id: "evt-6",
+    name: "Youth Business Summit",
+    category: "Tech",
+    venue: "Kogi Chamber of Commerce Hall",
+    date: "2026-10-11",
+    time: "9:00 AM",
+    price: 1000,
+    capacity: 100,
+    seatsLeft: 100,
+  },
+];
+
+// ---- Events ----
+function getEvents() {
+  const saved = localStorage.getItem(EVENTS_KEY);
+  if (saved) {
+    try { return JSON.parse(saved); } catch (e) { /* fall through */ }
+  }
+  saveEvents(DEFAULT_EVENTS);
+  return DEFAULT_EVENTS.slice();
+}
+
+function saveEvents(events) {
+  localStorage.setItem(EVENTS_KEY, JSON.stringify(events));
+}
+
+function getEventById(id) {
+  return getEvents().find((e) => e.id === id);
+}
+
+function upsertEvent(event) {
+  const events = getEvents();
+  const idx = events.findIndex((e) => e.id === event.id);
+  if (idx >= 0) {
+    events[idx] = event;
+  } else {
+    events.push(event);
+  }
+  saveEvents(events);
+}
+
+function deleteEvent(id) {
+  const events = getEvents().filter((e) => e.id !== id);
+  saveEvents(events);
+}
+
+function generateEventId() {
+  return "evt-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+// ---- Tickets / bookings ----
+function getTickets() {
+  const saved = localStorage.getItem(TICKETS_KEY);
+  if (!saved) return [];
+  try { return JSON.parse(saved); } catch (e) { return []; }
+}
+
+function saveTickets(tickets) {
+  localStorage.setItem(TICKETS_KEY, JSON.stringify(tickets));
+}
+
+function generateTicketCode() {
+  return "STB-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+}
+
+// ---- Formatting helpers ----
+function formatNaira(amount) {
+  return "₦" + amount.toLocaleString("en-NG");
+}
+
+function formatDate(dateStr) {
+  const d = new Date(dateStr + "T00:00:00");
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stub — Event Tickets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark">☙</span>
+        <span class="brand-name">STUB</span>
+      </div>
+      <div class="header-actions">
+        <a href="admin.html" class="btn btn-ghost">Admin</a>
+        <button id="myTicketsBtn" class="btn btn-ghost">
+          My Tickets <span id="ticketCount" class="count-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Ankpa &amp; around · live listings</p>
+      <h1 class="hero-title">Get in the room<br>before it fills up.</h1>
+      <p class="hero-sub">Real events, real seats, one honest price. No surprise fees at checkout.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="section-head">
+      <h2>Upcoming events</h2>
+      <div class="filter-row" id="filterRow"></div>
+    </div>
+
+    <div id="eventGrid" class="event-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Tickets are non-transferable once booked in this demo. Built with plain HTML, CSS &amp; JS.</p>
+    </div>
+  </footer>
+
+  <!-- Booking modal -->
+  <div id="bookingModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalEventName">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+
+      <div class="modal-body">
+        <p class="eyebrow" id="modalEventCategory"></p>
+        <h3 id="modalEventName"></h3>
+        <p class="modal-meta" id="modalEventMeta"></p>
+
+        <form id="bookingForm">
+          <label class="field">
+            <span>Full name</span>
+            <input type="text" id="attendeeName" required placeholder="e.g. Musa Ibrahim" />
+          </label>
+
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="attendeeEmail" required placeholder="you@example.com" />
+          </label>
+
+          <label class="field">
+            <span>Number of tickets</span>
+            <div class="qty-control">
+              <button type="button" id="qtyMinus" class="qty-btn" aria-label="Decrease quantity">−</button>
+              <input type="number" id="qtyInput" min="1" max="8" value="1" readonly />
+              <button type="button" id="qtyPlus" class="qty-btn" aria-label="Increase quantity">+</button>
+            </div>
+          </label>
+
+          <div class="modal-total">
+            <span>Total</span>
+            <span id="modalTotal">₦0</span>
+          </div>
+
+          <p class="form-error" id="formError" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-block">Confirm booking</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Tickets drawer -->
+  <div id="ticketsDrawer" class="modal-overlay" aria-hidden="true">
+    <div class="modal drawer" role="dialog" aria-modal="true" aria-label="My tickets">
+      <button class="modal-close" id="drawerClose" aria-label="Close">&times;</button>
+      <h3>My tickets</h3>
+      <div id="ticketStubList" class="stub-list"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
+// ============ State ============
+let activeFilter = "All";
+let currentEvent = null;
+
+// ============ Rendering: filters ============
+function renderFilters() {
+  const events = getEvents();
+  const categories = ["All", ...new Set(events.map((e) => e.category))];
+  const row = document.getElementById("filterRow");
+  row.innerHTML = "";
+  categories.forEach((cat) => {
+    const btn = document.createElement("button");
+    btn.className = "filter-chip" + (cat === activeFilter ? " active" : "");
+    btn.textContent = cat;
+    btn.addEventListener("click", () => {
+      activeFilter = cat;
+      renderFilters();
+      renderEvents();
+    });
+    row.appendChild(btn);
+  });
+}
+
+// ============ Rendering: event grid ============
+function renderEvents() {
+  const grid = document.getElementById("eventGrid");
+  grid.innerHTML = "";
+
+  const events = getEvents();
+  const list = activeFilter === "All"
+    ? events
+    : events.filter((e) => e.category === activeFilter);
+
+  if (list.length === 0) {
+    grid.innerHTML = `<p class="stub-empty">No events in this category right now.</p>`;
+    return;
+  }
+
+  list.forEach((evt) => {
+    const seatsLeft = evt.seatsLeft;
+    const card = document.createElement("article");
+    card.className = "event-card";
+
+    card.innerHTML = `
+      <div class="card-band"></div>
+      <div class="card-body">
+        <p class="card-category">${evt.category}</p>
+        <h3 class="card-title">${evt.name}</h3>
+        <p class="card-meta">${formatDate(evt.date)} · ${evt.time}<br>${evt.venue}</p>
+        <div class="card-footer">
+          <span class="card-price">${formatNaira(evt.price)}</span>
+          <div style="text-align:right;">
+            <div class="card-seats">${seatsLeft > 0 ? seatsLeft + " seats left" : "Sold out"}</div>
+            <button class="btn btn-book" data-id="${evt.id}" ${seatsLeft <= 0 ? "disabled" : ""}>
+              ${seatsLeft <= 0 ? "Sold out" : "Book"}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll(".btn-book").forEach((btn) => {
+    btn.addEventListener("click", () => openBookingModal(btn.dataset.id));
+  });
+}
+
+// ============ Booking modal ============
+const bookingModal = document.getElementById("bookingModal");
+const bookingForm = document.getElementById("bookingForm");
+const qtyInput = document.getElementById("qtyInput");
+const modalTotal = document.getElementById("modalTotal");
+const formError = document.getElementById("formError");
+
+function openBookingModal(eventId) {
+  currentEvent = getEventById(eventId);
+  if (!currentEvent) return;
+
+  document.getElementById("modalEventCategory").textContent = currentEvent.category;
+  document.getElementById("modalEventName").textContent = currentEvent.name;
+  document.getElementById("modalEventMeta").textContent =
+    `${formatDate(currentEvent.date)} · ${currentEvent.time} · ${currentEvent.venue}`;
+
+  formError.hidden = true;
+  bookingForm.reset();
+  qtyInput.value = 1;
+  updateTotal();
+
+  bookingModal.classList.add("open");
+  bookingModal.setAttribute("aria-hidden", "false");
+  document.getElementById("attendeeName").focus();
+}
+
+function closeBookingModal() {
+  bookingModal.classList.remove("open");
+  bookingModal.setAttribute("aria-hidden", "true");
+  currentEvent = null;
+}
+
+function updateTotal() {
+  if (!currentEvent) return;
+  const qty = parseInt(qtyInput.value, 10) || 1;
+  modalTotal.textContent = formatNaira(currentEvent.price * qty);
+}
+
+document.getElementById("qtyMinus").addEventListener("click", () => {
+  const val = Math.max(1, parseInt(qtyInput.value, 10) - 1);
+  qtyInput.value = val;
+  updateTotal();
+});
+
+document.getElementById("qtyPlus").addEventListener("click", () => {
+  if (!currentEvent) return;
+  const max = Math.min(8, currentEvent.seatsLeft);
+  const val = Math.min(max, parseInt(qtyInput.value, 10) + 1);
+  qtyInput.value = val;
+  updateTotal();
+});
+
+document.getElementById("modalClose").addEventListener("click", closeBookingModal);
+bookingModal.addEventListener("click", (e) => {
+  if (e.target === bookingModal) closeBookingModal();
+});
+
+bookingForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!currentEvent) return;
+
+  const name = document.getElementById("attendeeName").value.trim();
+  const email = document.getElementById("attendeeEmail").value.trim();
+  const qty = parseInt(qtyInput.value, 10) || 1;
+
+  // Re-fetch latest event state in case it changed (e.g. admin edited it)
+  const freshEvent = getEventById(currentEvent.id);
+  if (!freshEvent) {
+    formError.textContent = "This event is no longer available.";
+    formError.hidden = false;
+    return;
+  }
+
+  if (!name || !email) {
+    formError.textContent = "Please fill in your name and email.";
+    formError.hidden = false;
+    return;
+  }
+
+  if (qty > freshEvent.seatsLeft) {
+    formError.textContent = `Only ${freshEvent.seatsLeft} seat(s) left for this event.`;
+    formError.hidden = false;
+    return;
+  }
+
+  // Deduct seats
+  freshEvent.seatsLeft -= qty;
+  upsertEvent(freshEvent);
+
+  // Save ticket
+  const tickets = getTickets();
+  tickets.unshift({
+    code: generateTicketCode(),
+    eventId: freshEvent.id,
+    eventName: freshEvent.name,
+    category: freshEvent.category,
+    venue: freshEvent.venue,
+    date: freshEvent.date,
+    time: freshEvent.time,
+    qty,
+    total: freshEvent.price * qty,
+    attendeeName: name,
+    attendeeEmail: email,
+    bookedAt: new Date().toISOString(),
+  });
+  saveTickets(tickets);
+
+  closeBookingModal();
+  renderEvents();
+  updateTicketCount();
+  showToast(`Booked! ${qty} ticket(s) for ${freshEvent.name}.`);
+});
+
+// ============ My Tickets drawer ============
+const ticketsDrawer = document.getElementById("ticketsDrawer");
+
+function openTicketsDrawer() {
+  renderTicketStubs();
+  ticketsDrawer.classList.add("open");
+  ticketsDrawer.setAttribute("aria-hidden", "false");
+}
+
+function closeTicketsDrawer() {
+  ticketsDrawer.classList.remove("open");
+  ticketsDrawer.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("myTicketsBtn").addEventListener("click", openTicketsDrawer);
+document.getElementById("drawerClose").addEventListener("click", closeTicketsDrawer);
+ticketsDrawer.addEventListener("click", (e) => {
+  if (e.target === ticketsDrawer) closeTicketsDrawer();
+});
+
+function renderTicketStubs() {
+  const tickets = getTickets();
+  const list = document.getElementById("ticketStubList");
+  list.innerHTML = "";
+
+  if (tickets.length === 0) {
+    list.innerHTML = `<p class="stub-empty">No tickets booked yet. Find something on the events list!</p>`;
+    return;
+  }
+
+  tickets.forEach((t) => {
+    const stub = document.createElement("div");
+    stub.className = "ticket-stub";
+    stub.innerHTML = `
+      <div class="stub-main">
+        <p class="stub-category">${t.category}</p>
+        <p class="stub-event-name">${t.eventName}</p>
+        <p class="stub-meta">${formatDate(t.date)} · ${t.time}<br>${t.venue}<br>${t.attendeeName}</p>
+      </div>
+      <div class="stub-side">
+        <div class="stub-qty">${t.qty}x</div>
+        <div class="stub-qty-label">Seats</div>
+        <div class="stub-code">${t.code}</div>
+      </div>
+    `;
+    list.appendChild(stub);
+  });
+}
+
+function updateTicketCount() {
+  const tickets = getTickets();
+  const total = tickets.reduce((sum, t) => sum + t.qty, 0);
+  document.getElementById("ticketCount").textContent = total;
+}
+
+// ============ Toast ============
+let toastTimer = null;
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+}
+
+// ============ Keyboard: close modals with Escape ============
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeBookingModal();
+    closeTicketsDrawer();
+  }
+});
+
+// ============ Init ============
+renderFilters();
+renderEvents();
+updateTicketCount();
+
+/* ============ Tokens ============ */
+:root {
+  --navy: #171a35;
+  --navy-deep: #10122a;
+  --cream: #faf7f0;
+  --gold: #e8b33d;
+  --gold-deep: #c8942a;
+  --teal: #2e8b8b;
+  --ink: #171a35;
+  --ink-soft: #565b7d;
+  --line: rgba(23, 26, 53, 0.12);
+  --radius: 10px;
+  --shadow: 0 12px 30px rgba(16, 18, 42, 0.14);
+  --font-display: "Oswald", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+a { color: inherit; }
+
+button { font-family: inherit; }
+
+/* ============ Header ============ */
+.site-header {
+  background: var(--navy);
+  color: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-size: 1.15rem;
+}
+
+.brand-mark {
+  color: var(--gold);
+  font-size: 1.4rem;
+  transform: rotate(90deg);
+  display: inline-block;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.count-badge {
+  background: var(--gold);
+  color: var(--navy-deep);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: 8px;
+}
+
+/* ============ Buttons ============ */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-ghost {
+  background: rgba(250, 247, 240, 0.08);
+  color: var(--cream);
+  border: 1px solid rgba(250, 247, 240, 0.25);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.btn-ghost:hover { background: rgba(250, 247, 240, 0.16); }
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy-deep);
+}
+.btn-primary:hover { background: var(--gold-deep); }
+
+.btn-block { width: 100%; margin-top: 4px; }
+
+.btn-book {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 9px 16px;
+  font-size: 0.85rem;
+}
+.btn-book:hover { background: var(--navy-deep); }
+
+.btn-book:disabled {
+  background: #d8d4c7;
+  color: #8b8879;
+  cursor: not-allowed;
+}
+
+/* ============ Hero ============ */
+.hero {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 56px 0 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(232, 179, 61, 0.55) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.hero-inner { position: relative; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  color: var(--gold);
+  margin: 0 0 14px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: 1.08;
+  margin: 0 0 16px;
+  max-width: 640px;
+}
+
+.hero-sub {
+  color: rgba(250, 247, 240, 0.75);
+  max-width: 460px;
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+/* ============ Section head / filters ============ */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 48px 0 24px;
+}
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.filter-chip.active {
+  background: var(--navy);
+  color: var(--cream);
+  border-color: var(--navy);
+}
+
+/* ============ Event grid / card ============ */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+  padding-bottom: 60px;
+}
+
+.event-card {
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.card-band {
+  height: 8px;
+  background: var(--gold);
+}
+
+.card-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.card-category {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--teal);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.card-meta {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.card-price {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.card-seats {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+/* ============ Footer ============ */
+.site-footer {
+  background: var(--navy-deep);
+  color: rgba(250, 247, 240, 0.55);
+  font-size: 0.82rem;
+  padding: 22px 0;
+}
+
+/* ============ Modal ============ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 18, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 14px;
+  max-width: 420px;
+  width: 100%;
+  padding: 30px 28px;
+  position: relative;
+  max-height: 88vh;
+  overflow-y: auto;
+  transform: translateY(10px);
+  transition: transform 0.18s ease;
+}
+
+.modal-overlay.open .modal { transform: translateY(0); }
+
+.modal.drawer {
+  max-width: 460px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.modal h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin: 4px 0 6px;
+}
+
+.modal-meta {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin: 0 0 22px;
+}
+
+.field {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.field span { display: block; margin-bottom: 6px; }
+
+.field input[type="text"],
+.field input[type="email"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.field input:focus,
+.qty-btn:focus-visible,
+.filter-chip:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qty-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.qty-control input {
+  width: 44px;
+  text-align: center;
+  border: none;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.modal-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  padding: 14px 0;
+  border-top: 1px dashed var(--line);
+  margin-bottom: 10px;
+}
+
+.form-error {
+  color: #b91c1c;
+  font-size: 0.82rem;
+  margin: -6px 0 12px;
+}
+
+/* ============ Ticket stub (signature element) ============ */
+.stub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.stub-empty {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 30px 0;
+}
+
+.ticket-stub {
+  display: flex;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(23, 26, 53, 0.12);
+}
+
+.stub-main {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 16px 18px;
+  flex: 1;
+  position: relative;
+}
+
+.stub-main::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 0;
+  border-right: 2px dashed rgba(250, 247, 240, 0.3);
+}
+
+.stub-category {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin: 0 0 4px;
+}
+
+.stub-event-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.stub-meta {
+  font-size: 0.78rem;
+  color: rgba(250, 247, 240, 0.7);
+  margin: 0;
+}
+
+.stub-side {
+  background: var(--gold);
+  color: var(--navy-deep);
+  width: 92px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  position: relative;
+  background-image:
+    radial-gradient(circle at 0 12px, var(--cream) 6px, transparent 6.5px),
+    radial-gradient(circle at 0 calc(100% - 12px), var(--cream) 6px, transparent 6.5px);
+}
+
+.stub-qty {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.stub-qty-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stub-code {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  margin-top: 6px;
+  opacity: 0.75;
+}
+
+/* ============ Toast ============ */
+.toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--navy-deep);
+  color: var(--cream);
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 200;
+  box-shadow: var(--shadow);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 560px) {
+  .header-inner { height: 60px; }
+  .hero { padding: 40px 0 56px; }
+  .event-grid { grid-template-columns: 1fr; }
+  .modal { padding: 24px 20px; }
+}
+
+/* ============ Reduced motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
