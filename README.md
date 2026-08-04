@@ -1,2 +1,6 @@
-# stub-event-tickets
-Event Ticket
+[admin.html](https://github.com/user-attachments/files/30687785/admin.html)
+[admin.js](https://github.com/user-attachments/files/30687787/admin.js)[admin.css](https://github.com/user-attachments/files/30687795/admin.css)
+[style.css](https://github.com/user-attachments/files/30687793/style.css)
+[script.js](https://github.com/user-attachments/files/30687792/script.js)
+[index.html](https://github.com/user-attachments/files/30687789/index.html)
+[data.js](https://github.com/user-attachments/files/30687788/data.js)
